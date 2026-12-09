@@ -33,7 +33,8 @@ export EDITOR='cursor --wait'
 export VISUAL="$EDITOR"
 
 # 6. Aliases
-alias code='code-insiders'
+alias code='code'
+alias code-insiders='code-insiders'
 alias brewup='brew update && brew upgrade && brew cleanup'
 alias zshconfig='code-insiders ~/.zshrc'
 alias reload='source ~/.zshrc'
@@ -60,8 +61,16 @@ else
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 fi
 
-# 9. Starship Prompt
+# 9. Android SDK & Java (mobile dev — marble-mobile)
+export JAVA_HOME="/opt/homebrew/opt/openjdk@17"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+
+# 10. Starship Prompt
 # Needs to be at the very end to override everything else
 if command -v starship &> /dev/null; then
   eval "$(starship init zsh)"
 fi
+
+# Machine-local settings that stay out of this public repo
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local

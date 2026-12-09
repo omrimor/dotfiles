@@ -1,0 +1,9 @@
+# Secrets and app state that apps write into ~/.config. This repo is public.
+*.env
+**/env
+config.symlink/gh/hosts.yml
+config.symlink/herdr/
+config.symlink/raycast/
+config.symlink/cagent/
+config.symlink/vercel-plugin/
+config.symlink/1Password/
