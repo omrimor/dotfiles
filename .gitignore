@@ -1,9 +1,7 @@
-# Secrets and app state that apps write into ~/.config. This repo is public.
+# This repo is public. private/ holds work config, Claude settings and internal hosts:
+# it moves between Macs with scripts/copy-from-old-mac.sh, never through this repo.
+/private/
+
+.DS_Store
 *.env
-**/env
-config.symlink/gh/hosts.yml
-config.symlink/herdr/
-config.symlink/raycast/
-config.symlink/cagent/
-config.symlink/vercel-plugin/
-config.symlink/1Password/
+hosts.yml

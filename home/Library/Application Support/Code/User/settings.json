@@ -9,7 +9,7 @@
   "terminal.integrated.defaultProfile.osx": "zsh",
   "terminal.integrated.scrollback": 10000,
   "editor.fontFamily": "Fira Code, Menlo, Monaco, 'Courier New', monospace",
-  "files.autoSave": "afterDelay",
+  // Repos pick their own formatter. Never set one per language here: that would beat the repo's choice.
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.fontSize": 15,
   "editor.fontWeight": "normal",
@@ -100,11 +100,11 @@
   ],
   "vsicons.dontShowNewVersionMessage": true,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
+    // "source.fixAll.eslint": "explicit",
+    "source.fixAll.oxc": "always",
   },
   "workbench.colorTheme": "One Hunter Theme Vercel",
   "editor.scrollBeyondLastColumn": 0,
-  "editor.gotoLocation.multipleReferences": "goto",
   "editor.gotoLocation.multipleDefinitions": "goto",
   "editor.gotoLocation.multipleDeclarations": "goto",
   "editor.gotoLocation.multipleImplementations": "goto",
@@ -113,42 +113,24 @@
   "editor.guides.bracketPairs": "active",
   "workbench.iconTheme": "vscode-icons",
   "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
+  "files.autoSave": "off",
   "files.autoSaveDelay": 50,
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact",
-    "markdown",
-  ],
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
-  "[html]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
+  // "eslint.validate": [
+  //   "javascript",
+  //   "javascriptreact",
+  //   "typescript",
+  //   "typescriptreact",
+  //   "markdown",
+  // ],
   "[jsonc]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": false,
   },
   "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": false,
-  },
-   "[markdown]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[mdx]": {
     "editor.wordWrap": "on",
-  },
-  "[css]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
   "editor.inlineSuggest.enabled": true,
   "settingsSync.ignoredExtensions": [],
@@ -169,5 +151,7 @@
   ],
   "editor.linkedEditing": true,
   "markdownlint.run": "onSave",
-  "mdx.validate.validateFileLinks": "ignore"
+  "mdx.validate.validateFileLinks": "ignore",
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "js/ts.experimental.useTsgo": true
 }

@@ -157,3 +157,65 @@ rex.action{
 
 rex.bind("cmd+t", "claude_miranda")
 rex.bind("shift+cmd+t", "claude_worktree")
+
+-- cmd+n: ask for a topic, then open a session of that name with Claude in miranda.
+rex.action{
+  name     = "claude_session",
+  title    = "New Claude Session…",
+  keywords = "claude miranda session topic agent",
+  args     = { label = "string?" },
+  run      = function(ctx, args)
+    local label = args.label
+    if label == nil then
+      local why
+      label, why = rex.ui.input{ title = "New Claude session", placeholder = "Topic", confirm = "Create" }
+      if label == nil then
+        if why ~= "cancelled" then rex.log("warn", "claude_session: " .. tostring(why)) end
+        return
+      end
+    end
+    local created, err = rex.call("session.create", {
+      label = label,
+      initial_windows = { {
+        window_label = "miranda",
+        layout = rex.layout.block{
+          flavor  = "com.superlogical.terminal.shell",
+          options = { cwd = MIRANDA, initial_input = "claude\n" },
+        },
+      } },
+    })
+    if created == nil then error(err, 0) end
+    rex.client.queue("session.select", { session_id = created.session_id })
+  end,
+}
+
+rex.bind("cmd+n", "claude_session")
+
+-- Orchestrator workers leak watchers, proxies and browsers that outlive their panes
+-- (parent becomes launchd), so closing the session alone left the Mac at load 61.
+-- Collect the session's panes and worktrees before the close; the detached reaper
+-- stops the leftovers once the session is gone, and does nothing if the close is undone.
+local REAPER = os.getenv("HOME") .. "/.config/rex/session-reaper.sh"
+
+rex.action{
+  name     = "close_session_clean",
+  title    = "Close Session and Stop Its Leftovers",
+  keywords = "close session orphans leftovers cleanup kill orchestrator",
+  run      = function(ctx, args)
+    local sid = ctx.session_id
+    local r, err = nil, "no session in context"
+    if sid ~= nil then r, err = rex.exec({ "/bin/bash", REAPER, "collect", sid }, { timeout = 20 }) end
+    if r and r.ok then
+      local _, serr = rex.exec.start({ "/bin/bash", REAPER, "reap", sid }, { detach = true })
+      if serr ~= nil then rex.log("warn", "close_session_clean: reaper: " .. tostring(serr)) end
+    else
+      rex.log("warn", "close_session_clean: collect failed: " .. tostring(err or (r and r.stderr)))
+    end
+    -- session.close acts on the session the app shows, so show the one we collected.
+    if sid ~= nil then rex.client.queue("session.select", { session_id = sid }) end
+    rex.client.queue("session.close", {})
+  end,
+}
+
+rex.bind("alt+shift+cmd+w", "close_session_clean")
+rex.bind("ctrl+cmd+t", "session.undo_close")
