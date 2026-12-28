@@ -1,0 +1,4 @@
+# Android builds of the mobile app: brew bundle --file=Brewfile.android
+brew "openjdk@17"
+cask "android-commandlinetools"
+cask "android-studio"

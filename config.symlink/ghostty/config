@@ -1,7 +1,0 @@
-font-family = "Fira Code"
-font-size = 12
-copy-on-select = false
-#keybind = global:ctrl+y=toggle_visibility
-
-working-directory = /Users/omrimor/code/miranda
-tab-inherit-working-directory = false
