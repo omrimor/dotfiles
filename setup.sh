@@ -7,6 +7,12 @@ set -euo pipefail
 main() {
   local dir=$HOME/.home
 
+  # On the old layout, a pull removes the folders that ~/.zshrc and ~/.config link into
+  if [[ -d $dir/config.symlink ]]; then
+    echo "This Mac uses the old dotfiles layout. Nothing was changed. See \"Old Mac\" in the README." >&2
+    exit 1
+  fi
+
   # Also installs Apple's Command Line Tools
   if [[ ! -x /opt/homebrew/bin/brew ]]; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
