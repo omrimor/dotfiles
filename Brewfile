@@ -20,6 +20,7 @@ brew "git-delta" # .gitconfig uses it as the pager
 
 # Languages
 brew "fnm"
+brew "python@3.12"
 brew "uv" # also installs Python versions
 
 # Web and cloud
@@ -31,6 +32,9 @@ brew "libpq", link: true # psql
 brew "mkcert"
 brew "nss" # mkcert support for Firefox
 brew "sops"
+tap "datawire/blackbird", trusted: { formula: "telepresence" }
+brew "datawire/blackbird/telepresence", trusted: true
+brew "teleport"
 tap "hashicorp/tap", trusted: { formula: "vault" }
 brew "hashicorp/tap/vault", trusted: true
 cask "docker-desktop"
@@ -47,14 +51,18 @@ brew "watchman"
 cask "1password"
 cask "brave-browser"
 cask "claude"
+cask "cleanshot"
+cask "figma"
 cask "fork"
 cask "linear"
 cask "raycast"
 cask "rectangle"
+cask "rex-app"
 cask "shottr"
 cask "slack"
 cask "spotify"
 cask "visual-studio-code"
+cask "zoom"
 
 # VS Code
 vscode "anthropic.claude-code"

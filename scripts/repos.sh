@@ -3,8 +3,8 @@
 set -uo pipefail
 
 list=$(cd "$(dirname "$0")/.." && pwd -P)/private/repos.txt
-[[ -f $list ]] || { echo "No private/repos.txt yet. Run scripts/copy-from-old-mac.sh first."; exit 0; }
-eval "$(fnm env)"
+[[ -f $list ]] || { echo "No private/repos.txt yet. scripts/unpack.sh brings it and clones the repos."; exit 0; }
+eval "$(fnm env --shell bash)"
 failed=0
 
 while read -r folder url; do

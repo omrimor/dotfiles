@@ -1,5 +1,5 @@
 # This repo is public. private/ holds work config, Claude settings and internal hosts:
-# it moves between Macs with scripts/copy-from-old-mac.sh, never through this repo.
+# it moves between Macs in the file that scripts/pack.sh makes, never through this repo.
 /private/
 
 .DS_Store

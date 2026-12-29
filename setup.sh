@@ -9,7 +9,7 @@ main() {
 
   # On the old layout, a pull removes the folders that ~/.zshrc and ~/.config link into
   if [[ -d $dir/config.symlink ]]; then
-    echo "This Mac uses the old dotfiles layout. Nothing was changed. See \"Old Mac\" in the README." >&2
+    echo "This Mac uses the old dotfiles layout. Nothing was changed. See \"Old layout\" in the README." >&2
     exit 1
   fi
 
@@ -24,7 +24,8 @@ main() {
     gh auth login --hostname github.com --git-protocol https --web
 
   if [[ -d $dir/.git ]]; then
-    git -C "$dir" pull --ff-only
+    # An edited config file is an edit in this repo. It must not stop the setup.
+    git -C "$dir" pull --ff-only --no-rebase || echo "Could not update $dir. Going on with the version that is there." >&2
   else
     git clone https://github.com/omrimor/dotfiles.git "$dir"
   fi

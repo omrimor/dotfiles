@@ -24,6 +24,7 @@ export VISUAL="$EDITOR"
 alias brewup='brew update && brew upgrade && brew cleanup'
 alias zshconfig='code ~/.zshrc'
 alias reload='exec zsh'
+alias drift='~/.home/scripts/drift.sh' # what is not on GitHub yet
 alias ..='cd ..'
 alias ...='cd ../..'
 
